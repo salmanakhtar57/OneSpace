@@ -1,4 +1,3 @@
-
 import re
 from datetime import datetime, timezone
 from time import mktime
@@ -8,12 +7,6 @@ import httpx
 from bs4 import BeautifulSoup
 
 from app.core import config
-
-
-class FeedError(Exception):
-    def __init__(self, message: str, status_code: int = 400):
-        self.status_code = status_code
-        super().__init__(message)
 
 
 # =========================

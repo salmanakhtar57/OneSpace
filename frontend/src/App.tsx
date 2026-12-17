@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useState } from "react";
 
 import {
@@ -10,7 +9,6 @@ import type { Post, StatsResponse } from "./types/api";
 import { PublicationPanel } from "./components/PublicationPanel";
 import { Header } from "./components/Header";
 import { ProfileBanner } from "./components/ProfileBanner";
-import { AskYourWork } from "./components/AskYourWork";
 
 type Theme = "light" | "dark" | "system";
 
@@ -161,8 +159,6 @@ export default function App() {
       {loadingMediumPosts && (
         <p className="loading-note">Loading your latest Medium posts...</p>
       )}
-
-      <AskYourWork />
 
       <footer className="dashboard-footer">
         <span>Noteway</span>

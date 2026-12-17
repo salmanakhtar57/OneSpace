@@ -7,7 +7,6 @@ from sqlalchemy.orm import Session
 from app.core import config
 from app.models import models
 from app.services.feeds import fetch_substack_posts, normalize_substack_url
-from app.services.processing import process_pending_documents
 from app.services.writing_ideas import refresh_substack_writing_ideas
 
 logger = logging.getLogger(__name__)
@@ -89,15 +88,9 @@ def _sync_substack(db: Session) -> dict:
         db.add(document)
         new_count += 1
 
-    # Save fetched articles before embedding.
-    # If the AI provider fails, the articles are still stored.
     source.last_synced_at = datetime.now(timezone.utc)
 
     db.commit()
-
-    # Embed documents which don't have chunks yet.
-    # This also handles documents left pending by a previous failed sync.
-    process_pending_documents(db)
 
     # Regenerate writing suggestions only when new articles were added.
     if new_count > 0:

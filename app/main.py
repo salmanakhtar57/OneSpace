@@ -9,11 +9,10 @@ from fastapi.responses import JSONResponse
 
 from app.core import config
 from app.core.routing import api_router
-from app.database.database import SessionLocal, init_db
+from app.database.database import init_db
 from app.services.openrouter_client import AIServiceError
-from app.services.processing import sync_knowledge_base
 from app.services.scheduler import (
-scheduled_substack_sync,
+    scheduled_substack_sync,
     start_scheduler,
     stop_scheduler,
 )
@@ -21,30 +20,10 @@ scheduled_substack_sync,
 logger = logging.getLogger(__name__)
 
 
-def _startup_sync() -> None:
-    """Initialize the database and synchronize existing FAQ documents."""
-
-    init_db()
-
-    db = SessionLocal()
-
-    try:
-        sync_knowledge_base(db)
-
-    except AIServiceError:
-        logger.exception(
-            "FAQ knowledge-base synchronization failed. "
-            "Starting with existing data."
-        )
-
-    finally:
-        db.close()
-
-
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    # Initialize the DB and process local FAQs.
-    await run_in_threadpool(_startup_sync)
+    # Create any missing tables.
+    await run_in_threadpool(init_db)
 
     # Fetch Substack content at startup.
     await run_in_threadpool(scheduled_substack_sync)

@@ -4,16 +4,11 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from app.core.security import get_current_user
 from app.database.database import get_db
 from app.models import models
 from app.schemas import schemas
 
-router = APIRouter(
-    prefix="/stats",
-    tags=["stats"],
-    # dependencies=[Depends(get_current_user)],
-)
+router = APIRouter(prefix="/stats", tags=["stats"])
 
 
 @router.get("", response_model=schemas.StatsResponse)
@@ -49,13 +44,6 @@ def get_stats(db: Session = Depends(get_db)):
         .filter(models.Source.platform == models.SourcePlatform.MEDIUM)
         .scalar()
     )
-    
-    faq_count = (
-        db.query(func.count(models.Document.id))
-        .join(models.Source)
-        .filter(models.Source.platform == models.SourcePlatform.PERSONAL)
-        .scalar()
-    )
 
     days_since_last_post = None
 
@@ -71,7 +59,6 @@ def get_stats(db: Session = Depends(get_db)):
 
     return schemas.StatsResponse(
         substack_posts=substack_count or 0,
-        faq_documents=faq_count or 0,
         last_published_at=last_published_at,
         days_since_last_post=days_since_last_post,
         last_synced_at=last_synced_at,

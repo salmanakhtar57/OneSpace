@@ -1,3 +1,3 @@
-from app.models.models import Chunk, Document
+from app.models.models import Document, Source, SourcePlatform, WritingSuggestion
 
-__all__ = ["Chunk", "Document"]
+__all__ = ["Document", "Source", "SourcePlatform", "WritingSuggestion"]

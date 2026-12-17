@@ -2,16 +2,9 @@ fastapi
 uvicorn[standard]
 sqlalchemy
 psycopg[binary]
-pgvector
-pytest
 python-dotenv
 openrouter
-requests
 httpx
-pyjwt
-pwdlib[argon2]
-python-multipart
 feedparser
 beautifulsoup4
-httpx
 APScheduler>=3.10,<4

@@ -1,4 +1,3 @@
-
 import json
 
 from sqlalchemy.orm import Session
@@ -158,5 +157,3 @@ def get_medium_writing_ideas(db: Session) -> WritingIdeasResponse:
 
 def refresh_medium_writing_ideas(db: Session) -> WritingIdeasResponse:
     return _refresh_writing_ideas(db, models.SourcePlatform.MEDIUM)
-
-

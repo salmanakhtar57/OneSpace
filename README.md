@@ -1,129 +1,125 @@
+# Noteway
 
-# Life Knowledge OS (Noteway)
+A personal writing dashboard that brings my **Substack** and **Medium** posts into one place, tracks how often I publish, and uses AI to suggest what to write next.
 
-A personal knowledge and writing dashboard that brings my Substack and Medium content into one place.
-
-Noteway uses AI and Retrieval-Augmented Generation (RAG) to help me explore my writing, find relevant information, and get answers based on my own published content.
+![Noteway dashboard](docs/images/dashboard.png)
 
 ## Features
 
-- **Substack Integration:** Sync and browse published Substack posts.
-- **Medium Integration:** Sync and browse Medium articles.
-- **Ask AI:** Ask questions about your writing and retrieve relevant information using RAG.
-- **Writing Suggestions:** Generate new writing ideas based on existing articles.
-- **Dashboard Stats:** View publication counts and recent publishing activity.
-- **Theme Support:** Light, dark, and system themes.
+- **Substack and Medium in one view.** Latest posts from both platforms, with a "See all" view and one-click sync.
+- **Automatic sync.** Substack posts are fetched when the server starts and again every 24 hours (configurable).
+- **Writing ideas.** For each platform, an LLM reads your recent posts, summarizes what you have been writing about, and suggests three specific article ideas. Ideas are cached and regenerated when new posts arrive, or on demand.
+- **Publishing stats.** Post counts per platform, the date you last published, and how many days ago that was.
+- **Light, dark and system themes.**
 
-## Tech Stack
+## How it works
+
+1. The backend reads the public RSS feeds of your Substack publication and Medium profile.
+2. New posts are stored in PostgreSQL. Posts already saved are skipped, so syncing repeatedly never creates duplicates.
+3. When new posts arrive, the most recent ones are sent to an LLM through [OpenRouter](https://openrouter.ai), which returns a short summary and three article ideas. The result is saved, so the dashboard loads it without calling the AI again.
+4. The React frontend reads everything through a small REST API.
+
+## Tech stack
 
 | Area | Technologies |
 |---|---|
-| Backend | Python, FastAPI, SQLAlchemy |
-| Frontend | React, TypeScript, Vite |
-| Database | PostgreSQL, pgvector |
-| AI | OpenRouter, LLMs, Embeddings |
-| RAG | Chunking, Embeddings, Vector Search |
-| Integrations | Substack, Medium |
+| Backend | Python, FastAPI, SQLAlchemy, APScheduler |
+| Frontend | React 18, TypeScript, Vite |
+| Database | PostgreSQL |
+| AI | OpenRouter (any chat model) |
+| Feeds | feedparser, BeautifulSoup, httpx |
 
-## How RAG Works
+## Getting started
 
-The application uses a RAG pipeline to retrieve relevant content before generating an answer.
+### Prerequisites
 
-```text
-Substack / Medium Content
-          |
-          v
-     Data Sync
-          |
-          v
-       Chunking
-          |
-          v
-      Embeddings
-          |
-          v
-  PostgreSQL + pgvector
-          |
-          v
-    User Question
-          |
-          v
-   Vector Retrieval
-          |
-          v
-   LLM + Retrieved Context
-          |
-          v
-     AI Response
-```
+- Python 3.11+
+- Node.js 18+
+- PostgreSQL, with an empty database created (default name: `life_knowledge_os`)
+- An [OpenRouter API key](https://openrouter.ai/keys)
 
-This approach helps ground AI responses in my own writing rather than relying only on the model's general knowledge.
-
-## Running Locally
-
-### Backend
+### 1. Backend
 
 ```bash
 python -m venv venv
+venv\Scripts\activate          # Windows
+# source venv/bin/activate     # macOS / Linux
 
-# Windows
-venv\Scripts\activate
-
-# Install dependencies
 pip install -r requirements.txt
+cp .env.example .env           # then fill in the values (see Configuration)
 
-# Configure environment variables
-# Copy .env.example to .env and update the values
-
-# Start the backend
 python -m app.main
 ```
 
-Backend API: `http://localhost:8000`
+The API runs at `http://localhost:8000`, with interactive docs at `http://localhost:8000/docs`. Tables are created automatically on first start.
 
-API documentation: `http://localhost:8000/docs`
-
-### Frontend
+### 2. Frontend
 
 ```bash
 cd frontend
-
 npm install
-
-# Configure frontend environment variables
-# Copy .env.example to .env
-
+cp .env.example .env           # sets VITE_API_URL=http://localhost:8000
 npm run dev
 ```
 
-Open the local URL provided by Vite, usually `http://localhost:5173`.
+Open the URL Vite prints, usually `http://localhost:5173`.
 
-## Project Structure
+## Configuration
+
+Set these in the `.env` file in the project root:
+
+| Variable | Required | Description |
+|---|---|---|
+| `OPENROUTER_API_KEY` | Yes | Used to generate writing ideas |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB` | Yes | Database connection |
+| `SUBSTACK_URL` | Yes | Your publication, e.g. `https://yourname.substack.com` |
+| `MEDIUM_URL` | Yes | Your profile, e.g. `https://medium.com/@yourname` |
+| `CHAT_MODEL` | No | OpenRouter model ID (default `~openai/gpt-sol-latest`) |
+| `SUBSTACK_SYNC_INTERVAL_HOURS` | No | How often Substack syncs automatically (default `24`) |
+| `MIN_ARTICLE_CHARS` | No | Posts shorter than this are skipped (default `200`) |
+
+## API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/posts/latest` | Latest 3 Substack posts |
+| `GET` | `/posts` | All Substack posts |
+| `POST` | `/posts/sync` | Fetch new Substack posts |
+| `GET` | `/medium/posts/latest` | Latest Medium posts |
+| `GET` | `/medium/posts` | All Medium posts |
+| `POST` | `/medium/sync` | Fetch new Medium posts |
+| `GET` | `/substack/writing-ideas` | Cached Substack writing ideas |
+| `POST` | `/substack/writing-ideas/refresh` | Regenerate Substack writing ideas |
+| `GET` | `/medium/writing-ideas` | Cached Medium writing ideas |
+| `POST` | `/medium/writing-ideas/refresh` | Regenerate Medium writing ideas |
+| `GET` | `/stats` | Post counts and last-published date |
+| `GET` | `/health` | Health check |
+
+## Project structure
 
 ```text
 Life-Knowledge-OS/
 ├── app/
-│   ├── core/
-│   ├── database/
-│   ├── models/
-│   ├── routers/
-│   ├── schemas/
-│   └── services/
+│   ├── core/          # Settings and router registration
+│   ├── database/      # Engine and session
+│   ├── models/        # Sources, posts, writing ideas
+│   ├── routers/       # API endpoints
+│   ├── schemas/       # Request and response models
+│   ├── services/      # Feed fetching, sync, scheduler, AI writing ideas
+│   └── main.py        # App entry point
 ├── frontend/
 │   └── src/
+│       ├── api/       # API client
+│       ├── components/
+│       ├── styles/
+│       └── types/
+├── docs/images/
 ├── .env.example
-├── requirements.txt
-└── README.md
+└── requirements.txt
 ```
 
-## Future Improvements
+## Roadmap
 
-- Integrate Substack Notes.
-- Organize and integrate interview experiences.
-- Expand Ask AI to cover additional personal knowledge sources.
-- Improve retrieval quality and evaluation.
-- Explore more insights from writing history.
-
----
-
-**Status:** Actively developed.
+- Integrate Substack Notes
+- Scheduled sync for Medium
+- More insights from writing history

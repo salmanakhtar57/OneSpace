@@ -1,4 +1,3 @@
-
 from datetime import datetime, timezone
 import logging
 import threading
@@ -11,7 +10,6 @@ from app.services.feeds import (
     fetch_medium_posts,
     normalize_medium_url,
 )
-from app.services.processing import process_pending_documents
 from app.services.writing_ideas import refresh_medium_writing_ideas
 
 logger = logging.getLogger(__name__)
@@ -90,8 +88,6 @@ def _sync_medium(db: Session) -> dict:
     source.last_synced_at = datetime.now(timezone.utc)
 
     db.commit()
-
-    process_pending_documents(db)
 
     if new_count > 0:
         try:

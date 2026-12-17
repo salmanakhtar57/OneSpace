@@ -1,17 +1,12 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from app.core.security import get_current_user
 from app.database.database import get_db
 from app.models import models
 from app.schemas import schemas
 from app.services.source_sync import sync_substack
 
-router = APIRouter(
-    prefix="/posts",
-    tags=["posts"],
-    # dependencies=[Depends(get_current_user)],
-)
+router = APIRouter(prefix="/posts", tags=["posts"])
 
 
 def _substack_query(db: Session):

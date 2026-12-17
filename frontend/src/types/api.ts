@@ -1,31 +1,3 @@
-
-export type SourcePlatform =
-  | "personal"
-  | "substack"
-  | "medium"
-  | "portfolio";
-
-export interface SourceOut {
-  document_id: number;
-  document_title: string;
-  chunk_id: number;
-  chunk_index: number;
-  snippet: string;  
-  source_platform: SourcePlatform;
-  document_url: string | null;
-}
-
-export interface AskResponse {
-  answer: string;
-  sources: SourceOut[];
-}
-
-export interface UploadResult {
-  id: number;
-  title: string;
-  chunk_count: number;
-}
-
 export interface SyncResult {
   fetched: number;
   new: number;
@@ -46,16 +18,9 @@ export interface Post {
 export interface StatsResponse {
   substack_posts: number;
   medium_posts: number;
-  faq_documents: number;
   last_published_at: string | null;
   days_since_last_post: number | null;
   last_synced_at: string | null;
-}
-
-
-export interface WritingIdea {
-  title: string;
-  description: string;
 }
 
 export interface WritingIdeasResponse {

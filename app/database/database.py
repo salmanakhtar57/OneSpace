@@ -1,4 +1,4 @@
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
 from app.core import config
@@ -13,9 +13,10 @@ Base = declarative_base()
 
 
 def init_db() -> None:
-    """Enable pgvector, then create any missing tables. Safe to run on every start."""
-    with engine.begin() as connection:
-        connection.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
+    """Create any missing tables. Safe to run on every start."""
+    # Import the models so their tables are registered on Base.metadata.
+    from app.models import models  # noqa: F401
+
     Base.metadata.create_all(bind=engine)
 
 

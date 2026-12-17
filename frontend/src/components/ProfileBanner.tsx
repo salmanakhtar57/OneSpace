@@ -1,4 +1,3 @@
-
 import type { StatsResponse } from "../types/api";
 
 interface ProfileBannerProps {

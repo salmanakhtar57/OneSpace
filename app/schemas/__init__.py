@@ -1,21 +1,13 @@
 from app.schemas.schemas import (
-    AskRequest,
-    AskResponse,
-    DocumentDetail,
-    DocumentListItem,
-    SourceOut,
-    SyncResult,
-    Token,
-    UploadResult,
+    PostOut,
+    PostSyncResponse,
+    StatsResponse,
+    WritingIdeasResponse,
 )
 
 __all__ = [
-    "AskRequest",
-    "AskResponse",
-    "DocumentDetail",
-    "DocumentListItem",
-    "SourceOut",
-    "SyncResult",
-    "Token",
-    "UploadResult",
+    "PostOut",
+    "PostSyncResponse",
+    "StatsResponse",
+    "WritingIdeasResponse",
 ]
