@@ -1,4 +1,4 @@
-const UPCOMING = ["Calendar", "Stats", "Finance", "Health"];
+const UPCOMING = ["Life", "Calendar", "Finance", "Health"];
 
 export function HomeNav() {
   return (
