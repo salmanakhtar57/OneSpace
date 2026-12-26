@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -63,3 +63,27 @@ class RemindersResponse(BaseModel):
 class WritingIdeasResponse(BaseModel):
     summary: str
     ideas: list[str] = Field(max_length=3)
+
+
+# =========================
+# Wheel of life
+# =========================
+
+class WheelScoreIn(BaseModel):
+    # None removes today's score.
+    score: int | None = Field(ge=1, le=10)
+
+
+class WheelPeriodOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    start: date
+    end: date
+    scores: dict[str, int]
+
+
+class WheelResponse(BaseModel):
+    range: str
+    today_scores: dict[str, int]
+    # Newest first. The first one is the current period.
+    periods: list[WheelPeriodOut]

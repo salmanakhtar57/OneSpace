@@ -38,3 +38,31 @@ export interface WritingIdeasResponse {
   summary: string;
   ideas: string[];
 }
+
+export type WheelRange = "weekly" | "monthly" | "quarterly" | "five_months";
+
+export type WheelArea =
+  | "friends"
+  | "family"
+  | "romantic"
+  | "heart"
+  | "mind"
+  | "body"
+  | "growth"
+  | "money"
+  | "mission";
+
+export type WheelScores = Partial<Record<WheelArea, number>>;
+
+export interface WheelPeriod {
+  start: string;
+  end: string;
+  scores: WheelScores;
+}
+
+export interface WheelResponse {
+  range: WheelRange;
+  today_scores: WheelScores;
+  // Newest first. The first one is the current period.
+  periods: WheelPeriod[];
+}

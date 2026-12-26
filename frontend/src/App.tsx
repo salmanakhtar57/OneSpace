@@ -2,13 +2,21 @@ import { useEffect, useState } from "react";
 
 import { Header } from "./components/Header";
 import { HomePage } from "./pages/HomePage";
+import { LifePage } from "./pages/LifePage";
 import { SocialPage } from "./pages/SocialPage";
 
 type Theme = "light" | "dark" | "system";
-type Page = "home" | "social";
+type Page = "home" | "life" | "social";
 
 function getPage(): Page {
-  return window.location.hash === "#/social" ? "social" : "home";
+  switch (window.location.hash) {
+    case "#/life":
+      return "life";
+    case "#/social":
+      return "social";
+    default:
+      return "home";
+  }
 }
 
 export default function App() {
@@ -69,7 +77,9 @@ export default function App() {
     <main className="dashboard">
       <Header theme={theme} onThemeChange={setTheme} />
 
-      {page === "social" ? <SocialPage /> : <HomePage />}
+      {page === "home" && <HomePage />}
+      {page === "life" && <LifePage />}
+      {page === "social" && <SocialPage />}
 
       <footer className="dashboard-footer">
         <span>OneSpace</span>

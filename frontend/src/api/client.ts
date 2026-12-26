@@ -3,6 +3,9 @@ import type {
   RemindersResponse,
   StatsResponse,
   SyncResult,
+  WheelArea,
+  WheelRange,
+  WheelResponse,
   WritingIdeasResponse,
 } from "../types/api";
 
@@ -98,5 +101,23 @@ export async function getMediumWritingIdeas(): Promise<WritingIdeasResponse> {
 export async function refreshMediumWritingIdeas(): Promise<WritingIdeasResponse> {
   return request<WritingIdeasResponse>("/medium/writing-ideas/refresh", {
     method: "POST",
+  });
+}
+
+// Wheel of life
+export async function getWheel(range: WheelRange): Promise<WheelResponse> {
+  return request<WheelResponse>(`/wheel?range=${range}`);
+}
+
+// Sets today's score for an area. Null removes it.
+export async function saveWheelScore(
+  area: WheelArea,
+  score: number | null,
+  range: WheelRange,
+): Promise<WheelResponse> {
+  return request<WheelResponse>(`/wheel/scores/${area}?range=${range}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ score }),
   });
 }

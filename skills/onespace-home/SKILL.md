@@ -1,6 +1,6 @@
 ---
 name: onespace-home
-description: Add a Home screen to OneSpace that becomes the main page, and move the current Substack and Medium dashboard to a Social page with a back link. Use when asked to build the OneSpace home page or match images/home.png. Frontend only. Does not change colours or the look of the existing Social content.
+description: Add a Home screen to OneSpace that becomes the main page, and move the current Substack and Medium dashboard to a Social page with a back link. Use when asked to build the OneSpace home page. Frontend only. Does not change colours or the look of the existing Social content.
 ---
 
 # OneSpace: Home screen
@@ -8,13 +8,6 @@ description: Add a Home screen to OneSpace that becomes the main page, and move 
 ## Goal
 
 OneSpace opens on a new **Home** screen. The dashboard that is the main page today becomes the **Social** page, reached from Home, with a slim bar to go back.
-
-Match these two images:
-
-- `images/home.png`: the new Home screen
-- `images/social.png`: the current page with the back bar added
-
-The images were rendered at 1300px wide in the dark theme. The numbers in them are examples; the app shows live data. If an image and this file disagree, follow this file.
 
 ## Hard rules
 
@@ -33,14 +26,13 @@ Read these files and follow their conventions:
 - `frontend/src/api/client.ts` and `frontend/src/types/api.ts`
 - `frontend/src/styles/index.css`
 
-Then look at both images.
-
 ## Pages and routing
 
 Use the URL hash, so no router package is needed:
 
 | URL | Page |
 |---|---|
+| `#/life` | Life (Wheel of life) |
 | `#/social` | Social |
 | anything else, including no hash | Home |
 
@@ -75,7 +67,7 @@ Use the URL hash, so no router package is needed:
 
 Items in order: Home, Social, Life, Calendar, Finance, Health.
 
-- Home links to `#` and has `aria-current="page"`. Social links to `#/social`.
+- Home links to `#` and has `aria-current="page"`. Social links to `#/social` and Life to `#/life`.
 - The others are plain `<span>` elements with `title="Coming soon"`. They are not links or buttons.
 
 ### Reminder
@@ -92,7 +84,7 @@ Reuse `ReminderStrip`. Add an optional prop `kind?: Reminder["kind"]` that shows
 | Section | Row | Icon | Right side | State |
 |---|---|---|---|---|
 | Life | Yearly, monthly and weekly goals | `target` | `Soon` | Inactive |
-| Life | Wheel of life | `wheel` | `Soon` | Inactive |
+| Life | Wheel of life | `wheel` | `Open →` | Link to `#/life` |
 | Life | Career | `briefcase` | `Soon` | Inactive |
 | Calendar | This week | `calendar` | `Soon` | Inactive |
 | Calendar | Publishing schedule | `pencil` | `Soon` | Inactive |
@@ -336,12 +328,11 @@ Do not build these, or add placeholders for them beyond the "Soon" and "Later" r
 - The "Ask anything" search box, because there is no Ask feature behind it
 - A notification bell, because the reminder strip already does that job
 - A "Today: 3 tasks" tile, because there is no task data
-- Life, Calendar, Finance or Health pages
+- Goals, Career, Calendar, Finance or Health pages
 
 ## Check before finishing
 
 - [ ] `npm run build` passes in `frontend/`
-- [ ] At 1300px in the dark theme, Home matches `images/home.png` and Social matches `images/social.png`
 - [ ] Apart from the back bar, Social looks the same as before the change, in light and dark
 - [ ] Home works in light and dark, and at 1300px, 900px and 390px, with no overlap or sideways page scrolling
 - [ ] Home to Social and back works using the links, the logo, and browser Back and Forward; reloading on `#/social` stays there

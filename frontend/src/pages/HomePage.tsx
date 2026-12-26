@@ -59,7 +59,7 @@ export function HomePage() {
           title="Life"
           rows={[
             { label: "Yearly, monthly and weekly goals", icon: "target", value: "Soon" },
-            { label: "Wheel of life", icon: "wheel", value: "Soon" },
+            { label: "Wheel of life", icon: "wheel", value: "Open →", active: true, href: "#/life" },
             { label: "Career", icon: "briefcase", value: "Soon" },
           ]}
         />
