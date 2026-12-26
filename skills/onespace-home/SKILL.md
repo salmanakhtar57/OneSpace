@@ -92,7 +92,6 @@ Reuse `ReminderStrip`. Add an optional prop `kind?: Reminder["kind"]` that shows
 | Section | Row | Icon | Right side | State |
 |---|---|---|---|---|
 | Social | Substack and Medium | `posts` | `Open →` | Link to `#/social` |
-| Social | Writing ideas | `idea` | `6 ideas` (live) | Link to `#/social` |
 | Social | LinkedIn and X | `share` | `Later` | Inactive |
 | Calendar | This week | `calendar` | `Soon` | Inactive |
 | Calendar | Publishing schedule | `pencil` | `Soon` | Inactive |
@@ -104,10 +103,9 @@ Reuse `ReminderStrip`. Add an optional prop `kind?: Reminder["kind"]` that shows
 
 Live values:
 
-- **Writing ideas**: the number of ideas from `getSubstackWritingIdeas()` plus `getMediumWritingIdeas()`. Never call the refresh endpoints from Home.
 - **Writing overview**: `substack_posts + medium_posts` from `getStats()`.
-- Use the singular for 1 ("1 idea", "1 post total").
-- Show `—` while loading or if the request fails. If either ideas request fails, show `—` rather than a partial count.
+- Use the singular for 1 ("1 post total").
+- Show `—` while loading or if the request fails.
 - If `getStats()` fails, show the existing `dashboard-error` message with Retry, below the navigation bar. The rest of Home still renders.
 
 Row markup: rows that open a page are `<a class="home-row active">`, "Writing overview" is `<div class="home-row active">`, and inactive rows are `<div class="home-row">`. Each has an icon, `<span class="home-row-label">` and `<span class="home-row-value">`.
@@ -121,7 +119,6 @@ Inline SVG, like the rest of the app: `viewBox="0 0 24 24"`, `fill="none"`, `str
 | Name | Path |
 |---|---|
 | `posts` | `M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6` |
-| `idea` | `M9 18h6M10 21h4M8.5 15a6 6 0 1 1 7 0c-.6.5-.9 1.200-.9 3h-5.200c0-1.800-.3-2.500-.9-3Z` |
 | `share` | `M8.500 13.300l7 4M15.500 6.700l-7 4M6 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5ZM18 3a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5ZM18 16a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5Z` |
 | `calendar` | `M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4M17 3v4M3 10h18` |
 | `pencil` | `M14 5l5 5M4 20l4.500-1 10-10a2.120 2.120 0 0 0-3-3l-10 10L4 20Z` |

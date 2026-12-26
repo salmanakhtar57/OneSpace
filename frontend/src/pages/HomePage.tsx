@@ -1,10 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-import {
-  getMediumWritingIdeas,
-  getStats,
-  getSubstackWritingIdeas,
-} from "../api/client";
+import { getStats } from "../api/client";
 import type { StatsResponse } from "../types/api";
 import { HomeNav } from "../components/HomeNav";
 import { HomeSection } from "../components/HomeSection";
@@ -14,7 +10,6 @@ import { ReminderStrip } from "../components/ReminderStrip";
 export function HomePage() {
   const [stats, setStats] = useState<StatsResponse | null>(null);
   const [loadingStats, setLoadingStats] = useState(true);
-  const [ideaCount, setIdeaCount] = useState<number | null>(null);
   const [error, setError] = useState("");
 
   const loadStats = useCallback(async () => {
@@ -29,37 +24,17 @@ export function HomePage() {
     }
   }, []);
 
-  const loadIdeaCount = useCallback(async () => {
-    try {
-      const [substack, medium] = await Promise.all([
-        getSubstackWritingIdeas(),
-        getMediumWritingIdeas(),
-      ]);
-      setIdeaCount(substack.ideas.length + medium.ideas.length);
-    } catch {
-      // The row shows a dash instead of a partial count.
-      setIdeaCount(null);
-    }
-  }, []);
-
   useEffect(() => {
     void loadStats();
-    void loadIdeaCount();
-  }, [loadStats, loadIdeaCount]);
+  }, [loadStats]);
 
   function handleRetry() {
     setError("");
     setLoadingStats(true);
     void loadStats();
-    void loadIdeaCount();
   }
 
   const postCount = stats ? stats.substack_posts + stats.medium_posts : null;
-
-  const ideasValue =
-    ideaCount === null
-      ? "—"
-      : `${ideaCount} ${ideaCount === 1 ? "idea" : "ideas"}`;
 
   const postsValue =
     postCount === null
@@ -91,7 +66,6 @@ export function HomePage() {
           title="Social"
           rows={[
             { label: "Substack and Medium", icon: "posts", value: "Open →", active: true, href: "#/social" },
-            { label: "Writing ideas", icon: "idea", value: ideasValue, active: true, href: "#/social" },
             { label: "LinkedIn and X", icon: "share", value: "Later" },
           ]}
         />
