@@ -1,8 +1,10 @@
-# Noteway
+# OneSpace
 
-A personal writing dashboard that brings my **Substack** and **Medium** posts into one place, tracks how often I publish, and uses AI to suggest what to write next.
+A personal dashboard that brings my stats, tracking and activity from different platforms into one space.
 
-![Noteway dashboard](docs/images/dashboard.png)
+OneSpace currently supports **Substack** and **Medium**: it collects my posts from both, shows my publishing stats, and uses AI to suggest what to write next. More sources will be added over time.
+
+![OneSpace dashboard](docs/images/dashboard.png)
 
 ## Features
 
@@ -98,7 +100,7 @@ Set these in the `.env` file in the project root:
 ## Project structure
 
 ```text
-Life-Knowledge-OS/
+OneSpace/
 ├── app/
 │   ├── core/          # Settings and router registration
 │   ├── database/      # Engine and session
@@ -120,6 +122,7 @@ Life-Knowledge-OS/
 
 ## Roadmap
 
+- Add stats and tracking from sources beyond Substack and Medium
 - Integrate Substack Notes
 - Scheduled sync for Medium
 - More insights from writing history
