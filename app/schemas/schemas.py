@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -36,6 +37,23 @@ class StatsResponse(BaseModel):
     last_published_at: datetime | None
     days_since_last_post: int | None
     last_synced_at: datetime | None
+
+
+# =========================
+# Reminders (Substack only)
+# =========================
+
+class ReminderOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    kind: Literal["saturday", "gap"]
+    message: str
+    days_since_last_post: int
+
+
+class RemindersResponse(BaseModel):
+    reminders: list[ReminderOut]
 
 
 # =========================

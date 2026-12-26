@@ -136,7 +136,7 @@ def _fetch_feed(feed_url: str, platform: str) -> list[dict]:
             timeout=config.FETCH_TIMEOUT_SECONDS,
             follow_redirects=True,
             headers={
-                "User-Agent": "Mozilla/5.0 Noteway/1.0",
+                "User-Agent": "Mozilla/5.0 OneSpace/1.0",
             },
         )
         response.raise_for_status()

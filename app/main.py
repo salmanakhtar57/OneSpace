@@ -38,7 +38,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="Noteway",
+    title="OneSpace",
     version="0.2.0",
     lifespan=lifespan,
 )

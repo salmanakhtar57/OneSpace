@@ -42,5 +42,12 @@ MIN_ARTICLE_CHARS = int(os.getenv("MIN_ARTICLE_CHARS", "200"))
 SUBSTACK_URL = os.getenv("SUBSTACK_URL", "").strip()
 SUBSTACK_SYNC_INTERVAL_HOURS = int(os.getenv("SUBSTACK_SYNC_INTERVAL_HOURS", "24"))
 
+# Substack writing reminders, shown from Saturday evening until Sunday night
+REMINDER_TIMEZONE = os.getenv("REMINDER_TIMEZONE", "Asia/Karachi")
+# Hour (0-23) on Saturday when reminders start.
+REMINDER_START_HOUR = int(os.getenv("REMINDER_START_HOUR", "18"))
+# Also show "Last published N weeks ago" after this many days without a post.
+REMINDER_GAP_DAYS = int(os.getenv("REMINDER_GAP_DAYS", "14"))
+
 # Medium
 MEDIUM_URL = os.getenv("MEDIUM_URL", "").strip()

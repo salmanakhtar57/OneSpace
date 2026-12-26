@@ -21,7 +21,7 @@ ENV/
 
 # Scratch / personal notes (not project docs like README.md, CLAUDE.md)
 notes/
-Noteway*.md
+OneSpace*.md
 
 # Frontend (Node / Vite)
 node_modules/

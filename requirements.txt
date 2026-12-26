@@ -8,3 +8,4 @@ httpx
 feedparser
 beautifulsoup4
 APScheduler>=3.10,<4
+tzdata

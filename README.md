@@ -12,6 +12,7 @@ OneSpace currently supports **Substack** and **Medium**: it collects my posts fr
 - **Automatic sync.** Substack posts are fetched when the server starts and again every 24 hours (configurable).
 - **Writing ideas.** For each platform, an LLM reads your recent posts, summarizes what you have been writing about, and suggests three specific article ideas. Ideas are cached and regenerated when new posts arrive, or on demand.
 - **Publishing stats.** Post counts per platform, the date you last published, and how many days ago that was.
+- **Weekend reminders.** From Saturday evening until Sunday night, the dashboard reminds you to write if you haven't published on Substack that week.
 - **Light, dark and system themes.**
 
 ## How it works
@@ -78,6 +79,9 @@ Set these in the `.env` file in the project root:
 | `MEDIUM_URL` | Yes | Your profile, e.g. `https://medium.com/@yourname` |
 | `CHAT_MODEL` | No | OpenRouter model ID (default `~openai/gpt-sol-latest`) |
 | `SUBSTACK_SYNC_INTERVAL_HOURS` | No | How often Substack syncs automatically (default `24`) |
+| `REMINDER_TIMEZONE` | No | Timezone for weekend reminders (default `Asia/Karachi`) |
+| `REMINDER_START_HOUR` | No | Hour on Saturday when reminders start, 0-23 (default `18`) |
+| `REMINDER_GAP_DAYS` | No | Days without a post before "Last published N weeks ago" also shows (default `14`) |
 | `MIN_ARTICLE_CHARS` | No | Posts shorter than this are skipped (default `200`) |
 
 ## API
@@ -95,6 +99,7 @@ Set these in the `.env` file in the project root:
 | `GET` | `/medium/writing-ideas` | Cached Medium writing ideas |
 | `POST` | `/medium/writing-ideas/refresh` | Regenerate Medium writing ideas |
 | `GET` | `/stats` | Post counts and last-published date |
+| `GET` | `/reminders` | Active Substack writing reminders |
 | `GET` | `/health` | Health check |
 
 ## Project structure

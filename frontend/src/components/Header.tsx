@@ -12,7 +12,7 @@ export function Header({ theme, onThemeChange }: HeaderProps) {
 
   return (
     <header className="top-header">
-      <a className="brand" href="#" aria-label="Noteway home">
+      <a className="brand" href="#" aria-label="OneSpace home">
         <span className="brand-icon" aria-hidden="true">
           <svg viewBox="0 0 48 48" fill="none">
             <path
@@ -27,7 +27,7 @@ export function Header({ theme, onThemeChange }: HeaderProps) {
             />
           </svg>
         </span>
-        <span>Noteway</span>
+        <span>OneSpace</span>
       </a>
 
       <div className={`theme-menu ${menuOpen ? "open" : ""}`}>

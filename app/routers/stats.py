@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.database.database import get_db
 from app.models import models
 from app.schemas import schemas
+from app.services.reminders import get_latest_substack_published_at
 
 router = APIRouter(prefix="/stats", tags=["stats"])
 
@@ -30,11 +31,7 @@ def get_stats(db: Session = Depends(get_db)):
             .scalar()
         )
 
-        last_published_at = (
-            db.query(func.max(models.Document.published_at))
-            .filter(models.Document.source_id == substack_source.id)
-            .scalar()
-        )
+        last_published_at = get_latest_substack_published_at(db)
 
         last_synced_at = substack_source.last_synced_at
 

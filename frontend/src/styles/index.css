@@ -127,6 +127,39 @@ a {
   height: 25px;
 }
 
+/* Writing reminders */
+
+.reminder-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.reminder-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 12px 5px 20px;
+  border: 1px solid color-mix(in srgb, var(--orange) 30%, var(--surface));
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--orange) 10%, var(--surface));
+  color: var(--text);
+  font-size: 14px;
+}
+
+.reminder-row > svg {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  color: var(--orange);
+}
+
+.reminder-row > span {
+  flex: 1;
+  min-width: 0;
+}
+
 /* Profile banner */
 
 .profile-banner {
@@ -273,6 +306,11 @@ a {
   align-items: stretch;
   gap: 24px;
   margin-bottom: 22px;
+}
+
+/* "See all" grows only its own card; the other keeps its natural height. */
+.publication-grid:has(> .expanded) {
+  align-items: start;
 }
 
 .publication-card {

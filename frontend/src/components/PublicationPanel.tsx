@@ -112,7 +112,7 @@ export function PublicationPanel({
   const displayedPosts = showAll ? posts : posts.slice(0, 3);
 
   return (
-    <section className={`publication-card ${platform}-card`}>
+    <section className={`publication-card ${platform}-card${showAll ? " expanded" : ""}`}>
       <div className="publication-heading">
         <div className="publication-title">
           {isSubstack ? (

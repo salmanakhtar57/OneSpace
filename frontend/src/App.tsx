@@ -9,6 +9,7 @@ import type { Post, StatsResponse } from "./types/api";
 import { PublicationPanel } from "./components/PublicationPanel";
 import { Header } from "./components/Header";
 import { ProfileBanner } from "./components/ProfileBanner";
+import { ReminderStrip } from "./components/ReminderStrip";
 
 type Theme = "light" | "dark" | "system";
 
@@ -125,6 +126,8 @@ export default function App() {
     <main className="dashboard">
       <Header theme={theme} onThemeChange={setTheme} />
 
+      <ReminderStrip lastSyncedAt={stats?.last_synced_at ?? null} />
+
       <ProfileBanner stats={stats} loading={loadingStats} />
 
       {dashboardError && (
@@ -141,14 +144,14 @@ export default function App() {
           platform="substack"
           posts={posts}
           onPostsUpdated={setPosts}
-          onSynced={refreshDashboard}
+          onSynced={refreshStats}
         />
 
         <PublicationPanel
           platform="medium"
           posts={mediumPosts}
           onPostsUpdated={setMediumPosts}
-          onSynced={refreshDashboard}
+          onSynced={refreshStats}
         />
       </section>
 
@@ -161,7 +164,7 @@ export default function App() {
       )}
 
       <footer className="dashboard-footer">
-        <span>Noteway</span>
+        <span>OneSpace</span>
         <span>Your writing, ideas and knowledge in one place.</span>
       </footer>
     </main>

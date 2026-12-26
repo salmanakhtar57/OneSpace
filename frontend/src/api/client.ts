@@ -1,5 +1,6 @@
 import type {
   Post,
+  RemindersResponse,
   StatsResponse,
   SyncResult,
   WritingIdeasResponse,
@@ -41,6 +42,11 @@ async function request<T>(
 
 export async function getStats(): Promise<StatsResponse> {
   return request<StatsResponse>("/stats");
+}
+
+// Substack writing reminders
+export async function getReminders(): Promise<RemindersResponse> {
+  return request<RemindersResponse>("/reminders");
 }
 
 // Substack posts

@@ -23,6 +23,17 @@ export interface StatsResponse {
   last_synced_at: string | null;
 }
 
+export interface Reminder {
+  id: string;
+  kind: "saturday" | "gap";
+  message: string;
+  days_since_last_post: number;
+}
+
+export interface RemindersResponse {
+  reminders: Reminder[];
+}
+
 export interface WritingIdeasResponse {
   summary: string;
   ideas: string[];
