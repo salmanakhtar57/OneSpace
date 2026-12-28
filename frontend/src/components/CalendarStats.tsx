@@ -1,4 +1,4 @@
-import { formatUpNext, WEEKDAYS } from "../calendar";
+import { formatUpNext, getColorStyle, WEEKDAYS } from "../calendar";
 import type { CalendarStats as Stats } from "../types/api";
 
 interface CalendarStatsProps {
@@ -49,13 +49,18 @@ export function CalendarStats({ stats, failed }: CalendarStatsProps) {
           {week.hours_per_day.map((hours, index) => (
             <li
               key={WEEKDAYS[index]}
-              title={`${WEEKDAYS[index]}: ${hours}h`}
+              // Focusable, so a click or tap also shows the hours.
+              tabIndex={0}
               aria-label={`${WEEKDAYS[index]}: ${hours} hours`}
             >
               <span
                 className="calendar-bar"
                 style={{ height: longest ? `${(hours / longest) * 100}%` : 0 }}
-              />
+              >
+                <span className="calendar-bar-hours" aria-hidden="true">
+                  {WEEKDAYS[index]}: {hours}h
+                </span>
+              </span>
               <span aria-hidden="true">{WEEKDAYS[index][0]}</span>
             </li>
           ))}
@@ -68,7 +73,7 @@ export function CalendarStats({ stats, failed }: CalendarStatsProps) {
         <ul className="calendar-up-next">
           {upNext.map((event) => (
             <li key={event.id}>
-              <span className="calendar-dot" />
+              <span className="calendar-dot" style={getColorStyle(event.color)} />
               <span>{event.title}</span>
               <time dateTime={event.start_at}>
                 {formatUpNext(event.start_at, event.all_day)}

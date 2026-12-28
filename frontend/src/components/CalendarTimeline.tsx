@@ -5,6 +5,7 @@ import {
   formatDay,
   formatEventTime,
   formatHour,
+  getColorStyle,
   getDayEvents,
   getToday,
   placeEvents,
@@ -93,6 +94,7 @@ export function CalendarTimeline({
                     key={item.event.id}
                     type="button"
                     className="calendar-chip"
+                    style={getColorStyle(item.event.color)}
                     title={`${item.event.title}, all day`}
                     onClick={() => onEdit(item)}
                   >
@@ -135,7 +137,10 @@ export function CalendarTimeline({
                   key={item.event.id}
                   type="button"
                   className="calendar-chip"
-                  style={getPosition(start, end, lane, lanes)}
+                  style={{
+                    ...getPosition(start, end, lane, lanes),
+                    ...getColorStyle(item.event.color),
+                  }}
                   title={`${item.event.title}, ${formatEventTime(item)}`}
                   onClick={() => onEdit(item)}
                 >

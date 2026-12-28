@@ -152,6 +152,18 @@ class EndpointTests(unittest.TestCase):
         self.assertEqual(self.client.delete(url).status_code, 404)
         self.assertEqual(self.client.patch(url, json={}).status_code, 404)
 
+    def test_color(self):
+        self.assertIsNone(self.create().json()["color"])
+
+        created = self.create(color="#D50000").json()
+        self.assertEqual(created["color"], "#d50000")
+
+        url = f"/calendar/events/{created['id']}"
+        kept = self.client.patch(url, json={"title": "Sync"}).json()
+        self.assertEqual(kept["color"], "#d50000")
+        cleared = self.client.patch(url, json={"color": None}).json()
+        self.assertIsNone(cleared["color"])
+
     def test_list_returns_overlapping_events_in_order(self):
         self.create(title="Later", start="2026-12-29T15:00:00+05:00", end="2026-12-29T16:00:00+05:00")
         self.create(title="Sooner")
@@ -172,6 +184,8 @@ class EndpointTests(unittest.TestCase):
             "timed over two days": {"end": "2026-12-30T09:00:00+05:00"},
             "blank title": {"title": "   "},
             "long title": {"title": "a" * 121},
+            "color name": {"color": "red"},
+            "short color": {"color": "#d00"},
             "no timezone": {"start": "2026-12-29T10:00:00"},
         }
         for name, values in cases.items():

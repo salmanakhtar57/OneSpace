@@ -1,4 +1,5 @@
 import type {
+  ActivityPage,
   CalendarEvent,
   CalendarEventInput,
   CalendarStats,
@@ -162,4 +163,9 @@ export async function getCalendarStats(weekOf?: string): Promise<CalendarStats> 
   return request<CalendarStats>(
     weekOf ? `/calendar/stats?week_of=${weekOf}` : "/calendar/stats",
   );
+}
+
+// Recent activity. Pages start at 1.
+export async function getActivity(page: number, pageSize: number): Promise<ActivityPage> {
+  return request<ActivityPage>(`/activity?page=${page}&page_size=${pageSize}`);
 }

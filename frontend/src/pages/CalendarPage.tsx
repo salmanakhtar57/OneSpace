@@ -25,6 +25,7 @@ import { CalendarMonth } from "../components/CalendarMonth";
 import { CalendarStats, CalendarSummary } from "../components/CalendarStats";
 import { CalendarTimeline } from "../components/CalendarTimeline";
 import { EventForm } from "../components/EventForm";
+import { RecentActivity } from "../components/RecentActivity";
 
 // Keeps "Up next", "Free today" and today's highlight right in an open tab.
 const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
@@ -38,6 +39,8 @@ export function CalendarPage() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [statsFailed, setStatsFailed] = useState(false);
   const [draft, setDraft] = useState<EventDraft | null>(null);
+  // Counts saved and deleted events, to reload the recent activity.
+  const [changes, setChanges] = useState(0);
   // Ignores slow responses that a newer request has replaced.
   const latestEvents = useRef(0);
   const latestStats = useRef(0);
@@ -189,7 +192,10 @@ export function CalendarPage() {
           />
         )}
 
-        <CalendarStats stats={stats} failed={statsFailed} />
+        <div className="calendar-side">
+          <CalendarStats stats={stats} failed={statsFailed} />
+          <RecentActivity version={changes} />
+        </div>
       </div>
 
       <CalendarSummary stats={stats} failed={statsFailed} />
@@ -200,6 +206,7 @@ export function CalendarPage() {
           onClose={() => setDraft(null)}
           onChanged={() => {
             setDraft(null);
+            setChanges((count) => count + 1);
             reload();
           }}
         />

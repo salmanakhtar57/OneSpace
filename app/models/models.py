@@ -1,7 +1,7 @@
 import enum
-from datetime import timezone
+from datetime import datetime, timezone
 
-from sqlalchemy import BigInteger, Boolean, Column, Date, DateTime, Enum, ForeignKey, Integer, Text, UniqueConstraint, JSON, String
+from sqlalchemy import BigInteger, Boolean, Column, Date, DateTime, Enum, ForeignKey, Index, Integer, Text, UniqueConstraint, JSON, String
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from sqlalchemy.types import TypeDecorator
@@ -117,6 +117,8 @@ class CalendarEvent(Base):
     all_day = Column(Boolean, nullable=False, default=False)
     # Counts toward "writing time".
     is_writing = Column(Boolean, nullable=False, default=False)
+    # "#rrggbb", or null for the app's own event colour.
+    color = Column(String(7), nullable=True)
     # Unused. Reserved for syncing with an external calendar.
     external_source = Column(String(20), nullable=True)
     external_id = Column(Text, nullable=True)
@@ -126,4 +128,25 @@ class CalendarEvent(Base):
         nullable=False,
         server_default=func.now(),
         onupdate=func.now(),
+    )
+
+
+class ActivityLog(Base):
+    """One thing the user did, such as creating a calendar event."""
+
+    __tablename__ = "activity_log"
+    __table_args__ = (Index("ix_activity_log_user_created", "user_id", "created_at"),)
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    user_id = Column(String(64), nullable=False)
+    # event_created, event_updated or event_deleted.
+    kind = Column(String(40), nullable=False)
+    entity_type = Column(String(40), nullable=False)
+    # Not a foreign key, so the activity outlives what it describes.
+    entity_id = Column(Integer, nullable=True)
+    # The title at the time of the activity.
+    title = Column(Text, nullable=False)
+    summary = Column(Text, nullable=False)
+    created_at = Column(
+        UtcDateTime, nullable=False, default=lambda: datetime.now(timezone.utc)
     )

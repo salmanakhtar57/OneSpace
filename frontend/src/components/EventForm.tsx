@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 
 import { createEvent, deleteEvent, updateEvent } from "../api/client";
-import { addDays, toInstant, type EventDraft } from "../calendar";
+import { addDays, EVENT_COLORS, getColorStyle, toInstant, type EventDraft } from "../calendar";
 
 interface EventFormProps {
   draft: EventDraft;
@@ -70,6 +70,7 @@ export function EventForm({ draft, onClose, onChanged }: EventFormProps) {
         : toInstant(day, endTime),
       all_day: allDay,
       is_writing: values.isWriting,
+      color: values.color,
     };
 
     void run(() =>
@@ -178,6 +179,24 @@ export function EventForm({ draft, onClose, onChanged }: EventFormProps) {
           />
           Counts as writing time
         </label>
+
+        <fieldset className="event-form-colors">
+          <legend>
+            Color: {EVENT_COLORS.find(({ value }) => value === values.color)?.name ?? "Custom"}
+          </legend>
+          {EVENT_COLORS.map(({ name, value }) => (
+            <input
+              key={name}
+              type="radio"
+              name={`${id}-color`}
+              aria-label={name}
+              title={name}
+              style={getColorStyle(value)}
+              checked={values.color === value}
+              onChange={() => change({ color: value })}
+            />
+          ))}
+        </fieldset>
 
         <label>
           Notes

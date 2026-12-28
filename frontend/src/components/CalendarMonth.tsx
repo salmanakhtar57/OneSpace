@@ -1,6 +1,7 @@
 import {
   formatDay,
   formatEventTime,
+  getColorStyle,
   getDayEvents,
   getToday,
   isSameMonth,
@@ -75,6 +76,7 @@ export function CalendarMonth({
                 key={item.event.id}
                 type="button"
                 className="calendar-chip"
+                style={getColorStyle(item.event.color)}
                 title={`${item.event.title}, ${formatEventTime(item)}`}
                 onClick={() => onEdit(item)}
               >
@@ -106,7 +108,11 @@ export function CalendarMonth({
 
             <span className="calendar-dots" aria-hidden="true">
               {items.map(({ event }) => (
-                <span key={event.id} className="calendar-dot" />
+                <span
+                  key={event.id}
+                  className="calendar-dot"
+                  style={getColorStyle(event.color)}
+                />
               ))}
             </span>
           </div>

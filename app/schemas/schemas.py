@@ -98,6 +98,12 @@ EventTitle = Annotated[
 ]
 
 
+# "#rrggbb", so events from other calendars can keep any colour they have.
+EventColor = Annotated[
+    str, StringConstraints(to_lower=True, pattern=r"^#[0-9a-fA-F]{6}$")
+]
+
+
 class CalendarEventIn(BaseModel):
     title: EventTitle
     notes: str | None = None
@@ -106,16 +112,19 @@ class CalendarEventIn(BaseModel):
     end_at: AwareDatetime
     all_day: bool = False
     is_writing: bool = False
+    # Null uses the app's own event colour.
+    color: EventColor | None = None
 
 
 class CalendarEventUpdate(BaseModel):
-    # Only the fields that are sent change. Only notes can be set to null.
+    # Only the fields that are sent change. Only notes and color can be null.
     title: EventTitle = None
     notes: str | None = None
     start_at: AwareDatetime = None
     end_at: AwareDatetime = None
     all_day: bool = None
     is_writing: bool = None
+    color: EventColor | None = None
 
 
 class CalendarEventOut(BaseModel):
@@ -128,6 +137,7 @@ class CalendarEventOut(BaseModel):
     end_at: datetime
     all_day: bool
     is_writing: bool
+    color: str | None
 
 
 class CalendarWeekOut(BaseModel):
@@ -145,6 +155,7 @@ class UpNextOut(BaseModel):
     title: str
     start_at: datetime
     all_day: bool
+    color: str | None
 
 
 class WritingMonthOut(BaseModel):
@@ -162,3 +173,28 @@ class CalendarStatsResponse(BaseModel):
     up_next: list[UpNextOut]
     writing_month: WritingMonthOut
     free_today: FreeTodayOut
+
+
+# =========================
+# Recent activity
+# =========================
+
+class ActivityOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    kind: str
+    entity_type: str
+    entity_id: int | None
+    title: str
+    summary: str
+    created_at: datetime
+
+
+class ActivityPage(BaseModel):
+    # Newest first.
+    items: list[ActivityOut]
+    page: int
+    page_size: int
+    total: int
+    total_pages: int

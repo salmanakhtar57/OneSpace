@@ -5,6 +5,7 @@ from datetime import date, datetime, timedelta
 from sqlalchemy.orm import Session
 
 from app.models.models import CalendarEvent
+from app.services.activity import log_activity
 from app.services.calendar_stats import (
     compute_stats,
     get_timezone,
@@ -53,8 +54,29 @@ def list_events(db: Session, start: datetime, end: datetime) -> list[CalendarEve
     )
 
 
-def save_event(db: Session, event: CalendarEvent, values: dict) -> CalendarEvent:
+def _log_event(db: Session, event: CalendarEvent, user_id: str, action: str) -> None:
+    """Log that an event was "created", "updated" or "deleted"."""
+    start = event.start_at.astimezone(get_timezone())
+    when = f"{start:%b} {start.day}"
+    if not event.all_day:
+        when += f", {start:%H:%M}"
+
+    log_activity(
+        db,
+        user_id=user_id,
+        kind=f"event_{action}",
+        entity_type="calendar_event",
+        entity_id=event.id,
+        title=event.title,
+        summary=f'{action.capitalize()} "{event.title}" for {when}',
+    )
+
+
+def save_event(
+    db: Session, event: CalendarEvent, values: dict, user_id: str
+) -> CalendarEvent:
     """Apply `values` to a new or existing event and store it."""
+    is_new = event.id is None
     start, end = _check_times(
         values.get("start_at", event.start_at),
         values.get("end_at", event.end_at),
@@ -65,10 +87,19 @@ def save_event(db: Session, event: CalendarEvent, values: dict) -> CalendarEvent
         setattr(event, name, value)
 
     db.add(event)
+    # Gives a new event its id, without committing yet.
+    db.flush()
+    _log_event(db, event, user_id, "created" if is_new else "updated")
     db.commit()
     db.refresh(event)
 
     return event
+
+
+def delete_event(db: Session, event: CalendarEvent, user_id: str) -> None:
+    _log_event(db, event, user_id, "deleted")
+    db.delete(event)
+    db.commit()
 
 
 def get_stats(db: Session, week_of: date | None, now: datetime) -> dict:

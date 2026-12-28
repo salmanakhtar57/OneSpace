@@ -1564,7 +1564,7 @@ a.home-row:hover .home-row-label {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--calendar-in-app);
+  background: var(--event-color, var(--calendar-in-app));
 }
 
 /* Toolbar */
@@ -1693,6 +1693,15 @@ a.home-row:hover .home-row-label {
   gap: 16px;
 }
 
+/* As tall as the calendar. The activity card takes the space that is left. */
+.calendar-side {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 16px;
+  min-width: 0;
+}
+
 .calendar-summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1709,9 +1718,9 @@ a.home-row:hover .home-row-label {
   min-width: 0;
   padding: 3px 7px;
   border: 0;
-  border-left: 3px solid var(--calendar-in-app);
+  border-left: 3px solid var(--event-color, var(--calendar-in-app));
   border-radius: 5px;
-  background: color-mix(in srgb, var(--calendar-in-app) 22%, var(--calendar-cell));
+  background: color-mix(in srgb, var(--event-color, var(--calendar-in-app)) 22%, var(--calendar-cell));
   color: var(--text);
   font-size: 13px;
   line-height: 1.4;
@@ -1721,7 +1730,7 @@ a.home-row:hover .home-row-label {
 }
 
 .calendar-chip:hover {
-  background: color-mix(in srgb, var(--calendar-in-app) 36%, var(--calendar-cell));
+  background: color-mix(in srgb, var(--event-color, var(--calendar-in-app)) 36%, var(--calendar-cell));
 }
 
 .calendar-chip time {
@@ -1770,7 +1779,7 @@ a.home-row:hover .home-row-label {
 }
 
 .calendar-cell.today .calendar-chip:not(.suggested, :hover) {
-  background: color-mix(in srgb, var(--calendar-in-app) 36%, var(--calendar-cell));
+  background: color-mix(in srgb, var(--event-color, var(--calendar-in-app)) 36%, var(--calendar-cell));
 }
 
 /* Covers the whole cell. The events sit above it. */
@@ -1968,9 +1977,36 @@ a.home-row:hover .home-row-label {
 }
 
 .calendar-bar {
+  position: relative;
   min-height: 2px;
   border-radius: 4px 4px 0 0;
   background: var(--calendar-in-app);
+}
+
+.calendar-bar-hours {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  z-index: 1;
+  visibility: hidden;
+  padding: 3px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.calendar-bars li:hover .calendar-bar-hours,
+.calendar-bars li:focus .calendar-bar-hours {
+  visibility: visible;
+}
+
+/* Hovering another day hides the label of the clicked one. */
+.calendar-bars:hover li:focus:not(:hover) .calendar-bar-hours {
+  visibility: hidden;
 }
 
 .calendar-up-next li {
@@ -2097,6 +2133,44 @@ a.home-row:hover .home-row-label {
   accent-color: var(--calendar-in-app);
 }
 
+.event-form-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.event-form-colors legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.event-form .event-form-colors input[type="radio"] {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: var(--event-color, var(--calendar-in-app));
+  cursor: pointer;
+}
+
+.event-form .event-form-colors input:checked {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text);
+}
+
+.event-form-colors input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 6px;
+}
+
 .event-form-error {
   margin: -6px 0 0;
   color: #a12b2b;
@@ -2187,5 +2261,88 @@ a.home-row:hover .home-row-label {
     flex-basis: 6px;
     width: 6px;
     height: 6px;
+  }
+}
+
+/* Recent activity */
+
+.activity-card {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 170px;
+}
+
+.activity-card h2 {
+  margin: 0 0 6px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.activity-card p {
+  margin: 0;
+}
+
+.activity-card ul {
+  overflow-y: auto;
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activity-card li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+  font-size: 14px;
+}
+
+.activity-card li svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--calendar-in-app);
+}
+
+.activity-card li span {
+  overflow: hidden;
+  flex: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.activity-card time,
+.activity-pages {
+  color: var(--text-secondary);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.activity-pages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.activity-pages button {
+  padding: 3px 10px;
+  border: 1px solid var(--calendar-border);
+  border-radius: 8px;
+  background: var(--calendar-raised);
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  /* Below the calendar there is room for the whole list. */
+  .activity-card,
+  .activity-card ul {
+    flex: none;
   }
 }

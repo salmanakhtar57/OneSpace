@@ -75,6 +75,8 @@ export interface CalendarEventInput {
   end_at: string;
   all_day: boolean;
   is_writing: boolean;
+  // "#rrggbb", or null for the app's own event colour.
+  color: string | null;
 }
 
 export interface CalendarEvent extends CalendarEventInput {
@@ -89,7 +91,28 @@ export interface CalendarStats {
     // Monday first.
     hours_per_day: number[];
   };
-  up_next: Pick<CalendarEvent, "id" | "title" | "start_at" | "all_day">[];
+  up_next: Pick<CalendarEvent, "id" | "title" | "start_at" | "all_day" | "color">[];
   writing_month: { hours: number; blocks: number };
   free_today: { free_minutes: number; longest_gap_minutes: number };
+}
+
+export type ActivityKind = "event_created" | "event_updated" | "event_deleted";
+
+export interface Activity {
+  id: number;
+  kind: ActivityKind;
+  entity_type: string;
+  entity_id: number | null;
+  title: string;
+  summary: string;
+  created_at: string;
+}
+
+export interface ActivityPage {
+  // Newest first.
+  items: Activity[];
+  page: number;
+  page_size: number;
+  total: number;
+  total_pages: number;
 }
