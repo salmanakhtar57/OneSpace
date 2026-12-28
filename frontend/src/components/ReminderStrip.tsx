@@ -9,6 +9,8 @@ const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 interface ReminderStripProps {
   // Reminders reload when this changes, so a synced article clears them.
   lastSyncedAt: string | null;
+  // Show only this kind. Shows every reminder when omitted.
+  kind?: Reminder["kind"];
 }
 
 function readDismissed(): string[] {
@@ -28,7 +30,7 @@ function writeDismissed(ids: string[]) {
   }
 }
 
-export function ReminderStrip({ lastSyncedAt }: ReminderStripProps) {
+export function ReminderStrip({ lastSyncedAt, kind }: ReminderStripProps) {
   const [reminders, setReminders] = useState<Reminder[]>([]);
 
   useEffect(() => {
@@ -66,11 +68,15 @@ export function ReminderStrip({ lastSyncedAt }: ReminderStripProps) {
     setReminders((current) => current.filter((reminder) => reminder.id !== id));
   }
 
-  if (reminders.length === 0) return null;
+  const visible = kind
+    ? reminders.filter((reminder) => reminder.kind === kind)
+    : reminders;
+
+  if (visible.length === 0) return null;
 
   return (
     <div className="reminder-strip" role="status">
-      {reminders.map((reminder) => (
+      {visible.map((reminder) => (
         <div className="reminder-row" key={reminder.id}>
           <svg
             viewBox="0 0 24 24"
