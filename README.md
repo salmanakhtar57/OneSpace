@@ -13,6 +13,7 @@ OneSpace currently supports **Substack** and **Medium**: it collects my posts fr
 - **Writing ideas.** For each platform, an LLM reads your recent posts, summarizes what you have been writing about, and suggests three specific article ideas. Ideas are cached and regenerated when new posts arrive, or on demand.
 - **Publishing stats.** Post counts per platform, the date you last published, and how many days ago that was.
 - **Wheel of life.** Score nine areas of your life from 1 to 10 by clicking a wheel, and follow your progress by week, month, quarter or five months.
+- **Calendar.** Plan your own events, each in its own color, in month, week and day views, with booked hours, writing time and free time worked out for you, plus a list of your recent activity. Google Calendar is not connected yet.
 - **Weekend reminders.** From Saturday evening until Sunday night, the dashboard reminds you to write if you haven't published on Substack that week.
 - **Light, dark and system themes.**
 
@@ -80,10 +81,13 @@ Set these in the `.env` file in the project root:
 | `MEDIUM_URL` | Yes | Your profile, e.g. `https://medium.com/@yourname` |
 | `CHAT_MODEL` | No | OpenRouter model ID (default `~openai/gpt-sol-latest`) |
 | `SUBSTACK_SYNC_INTERVAL_HOURS` | No | How often Substack syncs automatically (default `24`) |
-| `REMINDER_TIMEZONE` | No | Timezone for weekend reminders and wheel of life dates (default `Asia/Karachi`) |
+| `REMINDER_TIMEZONE` | No | Timezone for weekend reminders, wheel of life dates and the calendar (default `Asia/Karachi`) |
 | `REMINDER_START_HOUR` | No | Hour on Saturday when reminders start, 0-23 (default `18`) |
 | `REMINDER_GAP_DAYS` | No | Days without a post before "Last published N weeks ago" also shows (default `14`) |
+| `CALENDAR_DAY_START`, `CALENDAR_DAY_END` | No | Hours that "Free today" looks at (default `09:00` to `18:00`) |
 | `MIN_ARTICLE_CHARS` | No | Posts shorter than this are skipped (default `200`) |
+
+If you change `REMINDER_TIMEZONE`, set `VITE_APP_TIMEZONE` in `frontend/.env` to the same value, so the calendar shows the right times.
 
 ## API
 
@@ -103,6 +107,12 @@ Set these in the `.env` file in the project root:
 | `GET` | `/reminders` | Active Substack writing reminders |
 | `GET` | `/wheel?range=weekly` | Wheel of life scores by period (`weekly`, `monthly`, `quarterly` or `five_months`) |
 | `PUT` | `/wheel/scores/{area}` | Set today's score for one area |
+| `GET` | `/calendar/events?start=...&end=...` | Events in a range of up to 100 days |
+| `POST` | `/calendar/events` | Create an event |
+| `PATCH` | `/calendar/events/{id}` | Change an event |
+| `DELETE` | `/calendar/events/{id}` | Delete an event |
+| `GET` | `/calendar/stats` | This week, up next, writing time and free time |
+| `GET` | `/activity?page=1&page_size=10` | Recent activity, newest first |
 | `GET` | `/health` | Health check |
 
 ## Project structure
@@ -112,7 +122,7 @@ OneSpace/
 ├── app/
 │   ├── core/          # Settings and router registration
 │   ├── database/      # Engine and session
-│   ├── models/        # Sources, posts, writing ideas, wheel scores
+│   ├── models/        # Sources, posts, writing ideas, wheel scores, calendar events, activity
 │   ├── routers/       # API endpoints
 │   ├── schemas/       # Request and response models
 │   ├── services/      # Feed fetching, sync, scheduler, AI writing ideas

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { getStats } from "../api/client";
+import { getCalendarStats, getStats } from "../api/client";
 import type { StatsResponse } from "../types/api";
 import { HomeNav } from "../components/HomeNav";
 import { HomeSection } from "../components/HomeSection";
@@ -11,6 +11,8 @@ export function HomePage() {
   const [stats, setStats] = useState<StatsResponse | null>(null);
   const [loadingStats, setLoadingStats] = useState(true);
   const [error, setError] = useState("");
+  // Null while loading, or when calendar statistics are unavailable.
+  const [weekEvents, setWeekEvents] = useState<number | null>(null);
 
   const loadStats = useCallback(async () => {
     try {
@@ -27,6 +29,12 @@ export function HomePage() {
   useEffect(() => {
     void loadStats();
   }, [loadStats]);
+
+  useEffect(() => {
+    getCalendarStats()
+      .then(({ week }) => setWeekEvents(week.events))
+      .catch(() => setWeekEvents(null));
+  }, []);
 
   function handleRetry() {
     setError("");
@@ -67,7 +75,16 @@ export function HomePage() {
         <HomeSection
           title="Calendar"
           rows={[
-            { label: "This week", icon: "calendar", value: "Soon" },
+            {
+              label: "This week",
+              icon: "calendar",
+              value:
+                weekEvents === null
+                  ? "Open →"
+                  : `${weekEvents} ${weekEvents === 1 ? "event" : "events"} this week →`,
+              active: true,
+              href: "#/calendar",
+            },
             { label: "Publishing schedule", icon: "pencil", value: "Soon" },
             { label: "Tasks and habits", icon: "tasks", value: "Soon" },
           ]}

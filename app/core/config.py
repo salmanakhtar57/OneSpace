@@ -2,6 +2,7 @@
 (loaded from .env); every setting except OPENROUTER_API_KEY has a default."""
 
 import os
+from datetime import time
 
 from dotenv import find_dotenv, load_dotenv
 from sqlalchemy.engine import URL
@@ -48,6 +49,10 @@ REMINDER_TIMEZONE = os.getenv("REMINDER_TIMEZONE", "Asia/Karachi")
 REMINDER_START_HOUR = int(os.getenv("REMINDER_START_HOUR", "18"))
 # Also show "Last published N weeks ago" after this many days without a post.
 REMINDER_GAP_DAYS = int(os.getenv("REMINDER_GAP_DAYS", "14"))
+
+# Calendar: the part of the day (HH:MM) that "free today" looks at
+CALENDAR_DAY_START = time.fromisoformat(os.getenv("CALENDAR_DAY_START", "09:00"))
+CALENDAR_DAY_END = time.fromisoformat(os.getenv("CALENDAR_DAY_END", "18:00"))
 
 # Medium
 MEDIUM_URL = os.getenv("MEDIUM_URL", "").strip()

@@ -66,3 +66,53 @@ export interface WheelResponse {
   // Newest first. The first one is the current period.
   periods: WheelPeriod[];
 }
+
+export interface CalendarEventInput {
+  title: string;
+  notes: string | null;
+  start_at: string;
+  // Exclusive. An all-day event ends at midnight after its last day.
+  end_at: string;
+  all_day: boolean;
+  is_writing: boolean;
+  // "#rrggbb", or null for the app's own event colour.
+  color: string | null;
+}
+
+export interface CalendarEvent extends CalendarEventInput {
+  id: number;
+}
+
+export interface CalendarStats {
+  week: {
+    start: string;
+    events: number;
+    booked_hours: number;
+    // Monday first.
+    hours_per_day: number[];
+  };
+  up_next: Pick<CalendarEvent, "id" | "title" | "start_at" | "all_day" | "color">[];
+  writing_month: { hours: number; blocks: number };
+  free_today: { free_minutes: number; longest_gap_minutes: number };
+}
+
+export type ActivityKind = "event_created" | "event_updated" | "event_deleted";
+
+export interface Activity {
+  id: number;
+  kind: ActivityKind;
+  entity_type: string;
+  entity_id: number | null;
+  title: string;
+  summary: string;
+  created_at: string;
+}
+
+export interface ActivityPage {
+  // Newest first.
+  items: Activity[];
+  page: number;
+  page_size: number;
+  total: number;
+  total_pages: number;
+}

@@ -1,4 +1,4 @@
-const UPCOMING = ["Calendar", "Finance", "Health"];
+const UPCOMING = ["Finance", "Health"];
 
 export function HomeNav() {
   return (
@@ -6,6 +6,7 @@ export function HomeNav() {
       <a href="#" aria-current="page">Home</a>
       <a href="#/social">Social</a>
       <a href="#/life">Life</a>
+      <a href="#/calendar">Calendar</a>
 
       {UPCOMING.map((name) => (
         <span key={name} title="Coming soon">{name}</span>

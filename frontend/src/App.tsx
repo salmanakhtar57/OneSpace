@@ -1,15 +1,18 @@
 import { useEffect, useState } from "react";
 
 import { Header } from "./components/Header";
+import { CalendarPage } from "./pages/CalendarPage";
 import { HomePage } from "./pages/HomePage";
 import { LifePage } from "./pages/LifePage";
 import { SocialPage } from "./pages/SocialPage";
 
 type Theme = "light" | "dark" | "system";
-type Page = "home" | "life" | "social";
+type Page = "home" | "calendar" | "life" | "social";
 
 function getPage(): Page {
   switch (window.location.hash) {
+    case "#/calendar":
+      return "calendar";
     case "#/life":
       return "life";
     case "#/social":
@@ -78,6 +81,7 @@ export default function App() {
       <Header theme={theme} onThemeChange={setTheme} />
 
       {page === "home" && <HomePage />}
+      {page === "calendar" && <CalendarPage />}
       {page === "life" && <LifePage />}
       {page === "social" && <SocialPage />}
 
