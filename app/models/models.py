@@ -1,6 +1,6 @@
 import enum
 
-from sqlalchemy import BigInteger, Column, DateTime, Enum, ForeignKey, Integer, Text, UniqueConstraint, JSON, String
+from sqlalchemy import BigInteger, Column, Date, DateTime, Enum, ForeignKey, Integer, Text, UniqueConstraint, JSON, String
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 
@@ -71,3 +71,13 @@ class WritingSuggestion(Base):
         server_default=func.now(),
         nullable=False,
     )
+
+
+class WheelScore(Base):
+    """Wheel of life: the score given to one area on one day."""
+
+    __tablename__ = "wheel_scores"
+
+    scored_on = Column(Date, primary_key=True)
+    area = Column(String(20), primary_key=True)
+    score = Column(Integer, nullable=False)

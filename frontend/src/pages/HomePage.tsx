@@ -34,13 +34,6 @@ export function HomePage() {
     void loadStats();
   }
 
-  const postCount = stats ? stats.substack_posts + stats.medium_posts : null;
-
-  const postsValue =
-    postCount === null
-      ? "—"
-      : `${postCount} ${postCount === 1 ? "post" : "posts"} total`;
-
   return (
     <>
       <ProfileBanner stats={stats} loading={loadingStats} />
@@ -63,10 +56,11 @@ export function HomePage() {
 
       <div className="home-grid">
         <HomeSection
-          title="Social"
+          title="Life"
           rows={[
-            { label: "Substack and Medium", icon: "posts", value: "Open →", active: true, href: "#/social" },
-            { label: "LinkedIn and X", icon: "share", value: "Later" },
+            { label: "Yearly, monthly and weekly goals", icon: "target", value: "Soon" },
+            { label: "Wheel of life", icon: "wheel", value: "Open →", active: true, href: "#/life" },
+            { label: "Career", icon: "briefcase", value: "Soon" },
           ]}
         />
 
@@ -80,10 +74,10 @@ export function HomePage() {
         />
 
         <HomeSection
-          title="Stats"
+          title="Social"
           rows={[
-            { label: "Writing overview", icon: "bars", value: postsValue, active: true },
-            { label: "Everything over time", icon: "trend", value: "Later" },
+            { label: "Substack and Medium", icon: "posts", value: "Open →", active: true, href: "#/social" },
+            { label: "LinkedIn and X", icon: "share", value: "Later" },
           ]}
         />
 
