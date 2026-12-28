@@ -1,7 +1,7 @@
 from datetime import date, datetime
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints
 
 
 # =========================
@@ -87,3 +87,78 @@ class WheelResponse(BaseModel):
     today_scores: dict[str, int]
     # Newest first. The first one is the current period.
     periods: list[WheelPeriodOut]
+
+
+# =========================
+# Calendar
+# =========================
+
+EventTitle = Annotated[
+    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)
+]
+
+
+class CalendarEventIn(BaseModel):
+    title: EventTitle
+    notes: str | None = None
+    start_at: AwareDatetime
+    # Exclusive. An all-day event ends at midnight after its last day.
+    end_at: AwareDatetime
+    all_day: bool = False
+    is_writing: bool = False
+
+
+class CalendarEventUpdate(BaseModel):
+    # Only the fields that are sent change. Only notes can be set to null.
+    title: EventTitle = None
+    notes: str | None = None
+    start_at: AwareDatetime = None
+    end_at: AwareDatetime = None
+    all_day: bool = None
+    is_writing: bool = None
+
+
+class CalendarEventOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    title: str
+    notes: str | None
+    start_at: datetime
+    end_at: datetime
+    all_day: bool
+    is_writing: bool
+
+
+class CalendarWeekOut(BaseModel):
+    start: date
+    events: int
+    booked_hours: float
+    # Monday first.
+    hours_per_day: list[float]
+
+
+class UpNextOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    title: str
+    start_at: datetime
+    all_day: bool
+
+
+class WritingMonthOut(BaseModel):
+    hours: float
+    blocks: int
+
+
+class FreeTodayOut(BaseModel):
+    free_minutes: int
+    longest_gap_minutes: int
+
+
+class CalendarStatsResponse(BaseModel):
+    week: CalendarWeekOut
+    up_next: list[UpNextOut]
+    writing_month: WritingMonthOut
+    free_today: FreeTodayOut

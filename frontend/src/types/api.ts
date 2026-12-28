@@ -66,3 +66,30 @@ export interface WheelResponse {
   // Newest first. The first one is the current period.
   periods: WheelPeriod[];
 }
+
+export interface CalendarEventInput {
+  title: string;
+  notes: string | null;
+  start_at: string;
+  // Exclusive. An all-day event ends at midnight after its last day.
+  end_at: string;
+  all_day: boolean;
+  is_writing: boolean;
+}
+
+export interface CalendarEvent extends CalendarEventInput {
+  id: number;
+}
+
+export interface CalendarStats {
+  week: {
+    start: string;
+    events: number;
+    booked_hours: number;
+    // Monday first.
+    hours_per_day: number[];
+  };
+  up_next: Pick<CalendarEvent, "id" | "title" | "start_at" | "all_day">[];
+  writing_month: { hours: number; blocks: number };
+  free_today: { free_minutes: number; longest_gap_minutes: number };
+}

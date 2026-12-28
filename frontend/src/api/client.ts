@@ -1,4 +1,7 @@
 import type {
+  CalendarEvent,
+  CalendarEventInput,
+  CalendarStats,
   Post,
   RemindersResponse,
   StatsResponse,
@@ -39,6 +42,9 @@ async function request<T>(
 
     throw new ApiError(detail);
   }
+
+  // Deleting returns no content.
+  if (response.status === 204) return undefined as T;
 
   return response.json() as Promise<T>;
 }
@@ -120,4 +126,40 @@ export async function saveWheelScore(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ score }),
   });
+}
+
+// Calendar
+export async function getEvents(start: string, end: string): Promise<CalendarEvent[]> {
+  const params = new URLSearchParams({ start, end });
+  return request<CalendarEvent[]>(`/calendar/events?${params}`);
+}
+
+export async function createEvent(input: CalendarEventInput): Promise<CalendarEvent> {
+  return request<CalendarEvent>("/calendar/events", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+}
+
+export async function updateEvent(
+  id: number,
+  input: Partial<CalendarEventInput>,
+): Promise<CalendarEvent> {
+  return request<CalendarEvent>(`/calendar/events/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+}
+
+export async function deleteEvent(id: number): Promise<void> {
+  return request<void>(`/calendar/events/${id}`, { method: "DELETE" });
+}
+
+// Statistics for the week of a day ("YYYY-MM-DD"), this week by default.
+export async function getCalendarStats(weekOf?: string): Promise<CalendarStats> {
+  return request<CalendarStats>(
+    weekOf ? `/calendar/stats?week_of=${weekOf}` : "/calendar/stats",
+  );
 }
